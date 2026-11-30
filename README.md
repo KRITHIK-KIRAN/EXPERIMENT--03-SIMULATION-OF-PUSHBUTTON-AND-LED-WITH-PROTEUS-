@@ -1,4 +1,4 @@
-# EXPERIMENT--03-SIMULATION-OF-PUSHBUTTON-AND-LED INTERFACE WITH ARM CONTROLLER AND PROTEUS 
+<img width="1018" height="817" alt="Screenshot 2026-11-30 212942" src="https://github.com/user-attachments/assets/0c138876-ee4d-457d-82fe-5ecf512cae63" /># EXPERIMENT--03-SIMULATION-OF-PUSHBUTTON-AND-LED INTERFACE WITH ARM CONTROLLER AND PROTEUS 
 ## Aim: To Interface a Digital output (LED) and Digital input (Pushbutton) to ARM development board , and simulate it in Proteus 
 ## Components required: STM32 CUBE IDE, Proteus 8 simulator .
 ## Theory 
@@ -71,11 +71,41 @@ We are now at the last part of step by step guide on how to simulate STM32 proje
 
 
 ## STM 32 CUBE PROGRAM :
+```
+#include "main.h" #include <stdbool.h> void push_button(); bool pb;
+while (1)
+{
+/* USER CODE END WHILE */
+push_button();
+/* USER CODE BEGIN 3 */
+}
+/* USER CODE END 3 */
+}
+void push_button()
+{
+pb=HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_0);
+if(pb==0)   // Assume active-low: 0 means pressed
+{
 
+// Turn LED on if button is pressed 
+
+
+else
+{     
+
+
+}
+}
+ 
+HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+} HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET); 
+```
 
 
 
 ## Output screen shots of proteus  :
+
+<img width="1920" height="1080" alt="Screenshot (142)" src="https://github.com/user-attachments/assets/ec2de41b-9415-4654-a2b0-e7de4090b714" />
 
 
 
@@ -83,7 +113,8 @@ We are now at the last part of step by step guide on how to simulate STM32 proje
 ## Proteus layout(Add pdf screen shot of circuit here)
  
  
- 
+ <img width="1018" height="817" alt="Screenshot 2026-11-30 212942" src="https://github.com/user-attachments/assets/0284989c-51b0-4df3-9f39-5f4b299e08ae" />
+
  
 ## Result :
 Interfacing a digital output and digital input  with ARM microcontroller are simulated in proteus and the results are verified.
