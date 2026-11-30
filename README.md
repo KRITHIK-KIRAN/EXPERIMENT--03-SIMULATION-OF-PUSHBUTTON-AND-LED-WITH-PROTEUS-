@@ -71,17 +71,47 @@ We are now at the last part of step by step guide on how to simulate STM32 proje
 
 
 ## STM 32 CUBE PROGRAM :
+```
+#include "main.h" #include <stdbool.h> void push_button(); bool pb;
+while (1)
+{
+/* USER CODE END WHILE */
+push_button();
+/* USER CODE BEGIN 3 */
+}
+/* USER CODE END 3 */
+}
+void push_button()
+{
+pb=HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_0);
+if(pb==0)   // Assume active-low: 0 means pressed
+{
 
+// Turn LED on if button is pressed 
+
+
+else
+{     
+
+
+}
+}
+ 
+HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+} HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET); 
+```
 
 
 
 ## Output screen shots of proteus  :
 
+<img width="1920" height="1080" alt="Screenshot (142)" src="https://github.com/user-attachments/assets/11225449-1f51-4c63-b7f5-1bf1dd257ffd" />
 
 
 
 ## Proteus layout(Add pdf screen shot of circuit here)
- 
+ <img width="1018" height="817" alt="image" src="https://github.com/user-attachments/assets/c0b79592-a1c5-49d3-afe3-c33a6b911f0a" />
+
  
  
  
